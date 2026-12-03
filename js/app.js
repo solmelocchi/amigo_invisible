@@ -9,6 +9,17 @@
 
   var cfg, textos, elegida = null, abriendo = null;
 
+  /* El navegador rechaza vibrar si todavía no hubo un toque de verdad. */
+  var huboToque = false;
+  document.addEventListener('pointerdown', function (ev) {
+    if (ev.isTrusted) huboToque = true;
+  }, true);
+
+  function vibrar(patron) {
+    if (!huboToque || !navigator.vibrate) return;
+    try { navigator.vibrate(patron); } catch (e) { /* sin vibración */ }
+  }
+
   /* ------------------------------------------------------------- memoria --- */
   function recordada() {
     if (!cfg.ajustes.unaPorTelefono) return null;
@@ -177,7 +188,7 @@
     }, 900);
 
     setTimeout(confeti, 520);
-    if (navigator.vibrate) { try { navigator.vibrate([14, 50, 22]); } catch (e) { /* nada */ } }
+    vibrar([14, 50, 22]);
 
     if (abriendo) {
       recordar(abriendo);
@@ -203,7 +214,7 @@
         btn.setAttribute('data-sacude', 'true');
         setTimeout(function () { btn.removeAttribute('data-sacude'); }, 500);
         avisar(textos.bloqueado, textos.bloqueadoDetalle);
-        if (navigator.vibrate) { try { navigator.vibrate(45); } catch (e) { /* nada */ } }
+        vibrar(45);
         return;
       }
 
