@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF3E4">
+<meta name="robots" content="noindex, nofollow">
+<title>Amigo Invisible</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Karla:ital,wght@0,300..700;1,300..600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<div class="grano" aria-hidden="true"></div>
+<div class="confeti" id="confeti" aria-hidden="true"></div>
+
+<main class="hoja">
+
+  <header class="cabecera">
+    <p class="cinta" id="cinta"></p>
+    <h1 class="titulo">
+      <span class="titulo__linea" data-texto="" id="titulo-1"></span>
+      <span class="titulo__linea titulo__linea--destacada" data-texto="" id="titulo-2"></span>
+    </h1>
+    <p class="bajada" id="bajada"></p>
+    <p class="aviso" id="aviso"></p>
+  </header>
+
+  <section class="nombres" id="nombres" aria-label="Elegí tu nombre"></section>
+
+  <footer class="pie">
+    <button class="enlace" id="ver-de-nuevo" type="button" hidden></button>
+  </footer>
+
+</main>
+
+<div class="telon" id="telon" role="dialog" aria-modal="true" aria-labelledby="sobre-titulo" hidden>
+  <div class="telon__fondo" id="telon-fondo"></div>
+
+  <div class="sobre" id="sobre" data-abierto="false">
+
+    <div class="escena">
+      <div class="sobre__grafico" aria-hidden="true">
+        <span class="sobre__cuerpo"></span>
+        <span class="sobre__frente"></span>
+        <span class="sobre__solapa">
+          <span class="lacre">
+            <svg viewBox="0 0 64 64"><use href="#sello"></use></svg>
+          </span>
+        </span>
+      </div>
+
+      <article class="tarjeta" id="tarjeta">
+        <p class="tarjeta__encabezado" id="tarjeta-encabezado"></p>
+        <p class="tarjeta__nombre" id="tarjeta-nombre"></p>
+        <hr class="filete">
+        <dl class="tarjeta__datos" id="tarjeta-datos"></dl>
+        <p class="tarjeta__pie" id="tarjeta-pie"></p>
+      </article>
+    </div>
+
+    <p class="sobre__instruccion" id="sobre-titulo"></p>
+    <button class="boton" id="abrir" type="button"></button>
+    <button class="boton boton--fantasma" id="cerrar" type="button" hidden></button>
+  </div>
+</div>
+
+<div class="mensaje" id="mensaje" role="status" aria-live="polite" hidden>
+  <p class="mensaje__titulo" id="mensaje-titulo"></p>
+  <p class="mensaje__detalle" id="mensaje-detalle"></p>
+</div>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="sello" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="26" fill="currentColor"/>
+    <circle cx="32" cy="32" r="20" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <path d="M32 20 L35.2 28.4 L44 29 L37.2 34.6 L39.4 43 L32 38.4 L24.6 43 L26.8 34.6 L20 29 L28.8 28.4 Z"
+          fill="rgba(255,255,255,.75)"/>
+  </symbol>
+</svg>
+
+<script src="config.js"></script>
+<script src="datos.js"></script>
+<script src="js/dom.js"></script>
+<script src="js/cripto.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
